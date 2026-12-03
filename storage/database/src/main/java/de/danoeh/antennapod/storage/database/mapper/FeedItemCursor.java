@@ -26,6 +26,8 @@ public class FeedItemCursor extends CursorWrapper {
     private final int indexImageUrl;
     private final int indexPodcastIndexChapterUrl;
     private final int indexSocialInteractUrl;
+    private final int indexSeason;
+    private final int indexEpisode;
     private final int indexMediaId;
     private final int indexPodcastIndexTranscriptType;
     private final int indexPodcastIndexTranscriptUrl;
@@ -49,6 +51,8 @@ public class FeedItemCursor extends CursorWrapper {
         indexPodcastIndexChapterUrl = cursor.getColumnIndexOrThrow(PodDBAdapter.KEY_PODCASTINDEX_CHAPTER_URL);
         indexMediaId = cursor.getColumnIndexOrThrow(PodDBAdapter.SELECT_KEY_MEDIA_ID);
         indexSocialInteractUrl = cursor.getColumnIndexOrThrow(PodDBAdapter.KEY_SOCIAL_INTERACT_URL);
+        indexSeason = cursor.getColumnIndexOrThrow(PodDBAdapter.KEY_SEASON);
+        indexEpisode = cursor.getColumnIndexOrThrow(PodDBAdapter.KEY_EPISODE);
         indexPodcastIndexTranscriptType = cursor.getColumnIndexOrThrow(PodDBAdapter.KEY_PODCASTINDEX_TRANSCRIPT_TYPE);
         indexPodcastIndexTranscriptUrl = cursor.getColumnIndexOrThrow(PodDBAdapter.KEY_PODCASTINDEX_TRANSCRIPT_URL);
         indexIsFavorite = cursor.getColumnIndexOrThrow(PodDBAdapter.SELECT_KEY_IS_FAVORITE);
@@ -76,6 +80,12 @@ public class FeedItemCursor extends CursorWrapper {
                 getString(indexPodcastIndexTranscriptType),
                 getString(indexPodcastIndexTranscriptUrl),
                 getString(indexSocialInteractUrl));
+        if (!isNull(indexSeason)) {
+            item.setSeason(getInt(indexSeason));
+        }
+        if (!isNull(indexEpisode)) {
+            item.setEpisode(getInt(indexEpisode));
+        }
         if (!isNull(indexMediaId)) {
             item.setMedia(feedMediaCursor.getFeedMedia());
         }

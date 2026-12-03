@@ -98,8 +98,21 @@ public class EpisodeItemViewHolder extends RecyclerView.ViewHolder {
         } else {
             leftPadding.setContentDescription(item.getTitle());
         }
-        pubDate.setText(DateFormatter.formatAbbrev(activity, item.getPubDate()));
-        pubDate.setContentDescription(DateFormatter.formatForAccessibility(item.getPubDate()));
+        String pubDateText = DateFormatter.formatAbbrev(activity, item.getPubDate());
+        String pubDateDescription = DateFormatter.formatForAccessibility(item.getPubDate());
+        if (item.getEpisode() != null) {
+            pubDateText = activity.getString(R.string.episode_short, item.getEpisode()) + " · " + pubDateText;
+            pubDateDescription = activity.getString(R.string.episode_number, item.getEpisode())
+                    + ", " + pubDateDescription;
+        }
+        if (item.getSeason() != null) {
+            pubDateText = activity.getString(R.string.season_short, item.getSeason())
+                    + (item.getEpisode() != null ? " " : " · ") + pubDateText;
+            pubDateDescription = activity.getString(R.string.season_number, item.getSeason())
+                    + ", " + pubDateDescription;
+        }
+        pubDate.setText(pubDateText);
+        pubDate.setContentDescription(pubDateDescription);
         isInbox.setVisibility(item.isNew() ? View.VISIBLE : View.GONE);
         isFavorite.setVisibility(item.isTagged(FeedItem.TAG_FAVORITE) ? View.VISIBLE : View.GONE);
         isInQueue.setVisibility(item.isTagged(FeedItem.TAG_QUEUE) ? View.VISIBLE : View.GONE);

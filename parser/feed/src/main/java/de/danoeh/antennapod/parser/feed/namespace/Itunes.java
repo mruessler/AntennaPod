@@ -25,6 +25,8 @@ public class Itunes extends Namespace {
     private static final String SUBTITLE = "subtitle";
     private static final String SUMMARY = "summary";
     private static final String NEW_FEED_URL = "new-feed-url";
+    private static final String SEASON = "season";
+    private static final String EPISODE = "episode";
 
     @Override
     public SyndElement handleElementStart(String localName, HandlerState state,
@@ -80,6 +82,18 @@ public class Itunes extends Namespace {
             }
         } else if (NEW_FEED_URL.equals(localName) && content.trim().startsWith("http")) {
             state.redirectUrl = content.trim();
+        } else if (SEASON.equals(localName) && state.getCurrentItem() != null) {
+            try {
+                state.getCurrentItem().setSeason(Integer.parseInt(content.trim()));
+            } catch (NumberFormatException e) {
+                Log.d(NSTAG, "Season could not be parsed: " + content);
+            }
+        } else if (EPISODE.equals(localName) && state.getCurrentItem() != null) {
+            try {
+                state.getCurrentItem().setEpisode(Integer.parseInt(content.trim()));
+            } catch (NumberFormatException e) {
+                Log.d(NSTAG, "Episode could not be parsed: " + content);
+            }
         }
     }
 }

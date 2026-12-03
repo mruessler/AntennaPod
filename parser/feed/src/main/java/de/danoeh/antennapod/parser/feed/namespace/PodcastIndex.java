@@ -1,6 +1,7 @@
 package de.danoeh.antennapod.parser.feed.namespace;
 
 import android.text.TextUtils;
+import android.util.Log;
 import de.danoeh.antennapod.parser.feed.HandlerState;
 import de.danoeh.antennapod.parser.feed.element.SyndElement;
 import org.xml.sax.Attributes;
@@ -18,6 +19,8 @@ public class PodcastIndex extends Namespace {
     private static final String SOCIAL_INTERACT = "socialInteract";
     private static final String TRANSCRIPT = "transcript";
     private static final String TYPE = "type";
+    private static final String SEASON = "season";
+    private static final String EPISODE = "episode";
 
     @Override
     public SyndElement handleElementStart(String localName, HandlerState state,
@@ -55,6 +58,18 @@ public class PodcastIndex extends Namespace {
         String content = state.getContentBuf().toString();
         if (FUNDING.equals(localName) && state.getCurrentFunding() != null && !TextUtils.isEmpty(content)) {
             state.getCurrentFunding().setContent(content);
+        } else if (SEASON.equals(localName) && state.getCurrentItem() != null) {
+            try {
+                state.getCurrentItem().setSeason(Integer.parseInt(content.trim()));
+            } catch (NumberFormatException e) {
+                Log.d(NSTAG, "Season could not be parsed: " + content);
+            }
+        } else if (EPISODE.equals(localName) && state.getCurrentItem() != null) {
+            try {
+                state.getCurrentItem().setEpisode(Integer.parseInt(content.trim()));
+            } catch (NumberFormatException e) {
+                Log.d(NSTAG, "Episode could not be parsed: " + content);
+            }
         }
     }
 }

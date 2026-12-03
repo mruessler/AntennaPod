@@ -55,7 +55,7 @@ public class PodDBAdapter {
 
     private static final String TAG = "PodDBAdapter";
     public static final String DATABASE_NAME = "Antennapod.db";
-    public static final int VERSION = 3110000;
+    public static final int VERSION = 3130000;
 
     /**
      * Maximum number of arguments for IN-operator.
@@ -125,6 +125,8 @@ public class PodDBAdapter {
     public static final String KEY_NEW_EPISODES_ACTION = "new_episodes_action";
     public static final String KEY_PODCASTINDEX_CHAPTER_URL = "podcastindex_chapter_url";
     public static final String KEY_SOCIAL_INTERACT_URL = "social_interact_url";
+    public static final String KEY_SEASON = "season";
+    public static final String KEY_EPISODE = "episode";
     public static final String KEY_STATE = "state";
     public static final String KEY_PODCASTINDEX_TRANSCRIPT_URL = "podcastindex_transcript_url";
     public static final String KEY_PODCASTINDEX_TRANSCRIPT_TYPE = "podcastindex_transcript_type";
@@ -193,7 +195,9 @@ public class PodDBAdapter {
             + KEY_PODCASTINDEX_CHAPTER_URL + " TEXT,"
             + KEY_PODCASTINDEX_TRANSCRIPT_TYPE + " TEXT,"
             + KEY_PODCASTINDEX_TRANSCRIPT_URL + " TEXT,"
-            + KEY_SOCIAL_INTERACT_URL + " TEXT)";
+            + KEY_SOCIAL_INTERACT_URL + " TEXT,"
+            + KEY_SEASON + " INTEGER,"
+            + KEY_EPISODE + " INTEGER)";
 
     private static final String CREATE_TABLE_FEED_MEDIA = "CREATE TABLE "
             + TABLE_NAME_FEED_MEDIA + " (" + TABLE_PRIMARY_KEY + KEY_DURATION
@@ -285,6 +289,8 @@ public class PodDBAdapter {
             + TABLE_NAME_FEED_ITEMS + "." + KEY_AUTO_DOWNLOAD_ENABLED + ", "
             + TABLE_NAME_FEED_ITEMS + "." + KEY_PODCASTINDEX_CHAPTER_URL + ", "
             + TABLE_NAME_FEED_ITEMS + "." + KEY_SOCIAL_INTERACT_URL + ", "
+            + TABLE_NAME_FEED_ITEMS + "." + KEY_SEASON + ", "
+            + TABLE_NAME_FEED_ITEMS + "." + KEY_EPISODE + ", "
             + TABLE_NAME_FEED_ITEMS + "." + KEY_PODCASTINDEX_TRANSCRIPT_TYPE + ", "
             + TABLE_NAME_FEED_ITEMS + "." + KEY_PODCASTINDEX_TRANSCRIPT_URL + ", "
             + TABLE_NAME_FEED_ITEMS + "." + KEY_ID + " IN (SELECT " + TABLE_NAME_FAVORITES + "." + KEY_FEEDITEM
@@ -726,6 +732,8 @@ public class PodDBAdapter {
         values.put(KEY_IMAGE_URL, item.getImageUrl());
         values.put(KEY_PODCASTINDEX_CHAPTER_URL, item.getPodcastIndexChapterUrl());
         values.put(KEY_SOCIAL_INTERACT_URL, item.getSocialInteractUrl());
+        values.put(KEY_SEASON, item.getSeason());
+        values.put(KEY_EPISODE, item.getEpisode());
 
         // We only store one transcript url, we prefer JSON if it exists
         String type = item.getTranscriptType();

@@ -43,6 +43,8 @@ public class FeedItem implements Serializable {
     private long feedId;
     private String podcastIndexChapterUrl;
     private String socialInteractUrl;
+    private Integer season;
+    private Integer episode;
     private String podcastIndexTranscriptUrl;
     private String podcastIndexTranscriptType;
     private Transcript transcript;
@@ -174,6 +176,12 @@ public class FeedItem implements Serializable {
         }
         if (other.socialInteractUrl != null) {
             socialInteractUrl = other.socialInteractUrl;
+        }
+        if (other.season != null) {
+            season = other.season;
+        }
+        if (other.episode != null) {
+            episode = other.episode;
         }
         if (other.getTranscriptUrl() != null) {
             podcastIndexTranscriptUrl = other.podcastIndexTranscriptUrl;
@@ -445,6 +453,22 @@ public class FeedItem implements Serializable {
 
     public String getSocialInteractUrl() {
         return socialInteractUrl;
+    }
+
+    public Integer getSeason() {
+        return season;
+    }
+
+    public void setSeason(Integer season) {
+        this.season = season;
+    }
+
+    public Integer getEpisode() {
+        return episode;
+    }
+
+    public void setEpisode(Integer episode) {
+        this.episode = episode;
     }
 
     public void setTranscriptUrl(String type, String url) {
